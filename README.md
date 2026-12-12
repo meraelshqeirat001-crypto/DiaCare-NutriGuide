@@ -3,7 +3,9 @@
 GitHub Pages-ready bilingual Arabic/English nursing education web app.
 
 ## Included
-- Smart meal portion estimator with approximate carbohydrate calculation and 15 g carbohydrate choices.
+- Expanded meal checker with Arabic/international sample foods, custom food entry, diabetes type, estimated kcal, carbohydrates, 15 g carb choices and saturated fat.
+- Daily meal log with total recorded carbohydrates (local browser storage).
+- ABCD assessment: BMI, BMI-22 reference weight, estimated energy, editable 50/20/30 macro distribution, HbA1c/FBS/PPBS/lipid entry and symptom checklist.
 - Initial ABCD nutrition assessment interface with BMI and estimated energy calculation.
 - Diabetes-friendly plate guide.
 - Educational evidence-based nursing care plan examples.
@@ -27,3 +29,6 @@ This is an educational prototype, not a medical device or clinical decision-supp
 - American Diabetes Association. Diabetes Food Hub: https://diabetesfoodhub.org/
 - Centers for Disease Control and Prevention. Diabetes Meal Planning: https://www.cdc.gov/diabetes/healthy-eating/
 - USDA FoodData Central: https://fdc.nal.usda.gov/
+
+## Data notes
+The sample food database contains approximate illustrative per-100 g values, not laboratory-verified exact values. Custom foods require the user to enter values from a product label or validated recipe calculation. GI is descriptive where reliable values are unavailable. The 50/20/30 macronutrient split is an editable educational starting point, not a universal ADA prescription.
