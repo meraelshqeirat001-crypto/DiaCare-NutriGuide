@@ -38,6 +38,23 @@
 <div class="card" style="margin-top:14px;box-shadow:none"><h3 data-ar="سجل الوجبات اليومي" data-en="Daily meal log">سجل الوجبات اليومي</h3><p class="muted" data-ar="أضف نتيجة الفحص إلى سجل اليوم لمتابعة مجموع الكربوهيدرات." data-en="Add checked items to today's log to track total carbohydrates.">أضف نتيجة الفحص إلى سجل اليوم لمتابعة مجموع الكربوهيدرات.</p><button class="btn secondary" onclick="addMealToLog()" data-ar="إضافة الوجبة إلى السجل" data-en="Add meal to log">إضافة الوجبة إلى السجل</button><div id="mealLog" class="result"></div><button class="btn outline" onclick="clearMealLog()" data-ar="مسح سجل اليوم" data-en="Clear today's log">مسح سجل اليوم</button></div></div>
 <div class="card"><h3 data-ar="كيف نقرأ النتيجة؟" data-en="How to interpret the result">كيف نقرأ النتيجة؟</h3><p data-ar="النتيجة تقديرية وتعتمد على نوع الطعام وطريقة تحضيره والكمية. لا يوجد طعام واحد ممنوع على جميع مرضى السكري؛ الأهم هو الحصة والسياق الغذائي والخطة العلاجية." data-en="This is an estimate based on food type, preparation and portion. No single food is universally forbidden for everyone with diabetes; portion, meal context and the care plan matter.">النتيجة تقديرية وتعتمد على نوع الطعام وطريقة تحضيره والكمية. لا يوجد طعام واحد ممنوع على جميع مرضى السكري؛ الأهم هو الحصة والسياق الغذائي والخطة العلاجية.</p>
 <div class="note" data-ar="حصة الكربوهيدرات التعليمية ≈ 15 غراماً من الكربوهيدرات. القيم تختلف باختلاف الصنف والوصفة والملصق الغذائي." data-en="One educational carbohydrate choice is approximately 15 g carbohydrate. Actual values vary by product, recipe and food label.">حصة الكربوهيدرات التعليمية ≈ 15 غراماً من الكربوهيدرات. القيم تختلف باختلاف الصنف والوصفة والملصق الغذائي.</div><p class="muted" data-ar="المؤشر الجلايسيمي (GI) يصف سرعة تأثير نوع الكربوهيدرات نسبياً، لكنه لا يتنبأ وحده باستجابة سكر الدم للوجبة." data-en="GI describes the relative speed of carbohydrate impact; it does not by itself predict an individual's glucose response to a meal.">المؤشر الجلايسيمي (GI) يصف سرعة تأثير نوع الكربوهيدرات نسبياً، لكنه لا يتنبأ وحده باستجابة سكر الدم للوجبة.</p></div></div>
+
+<div class="card" id="cameraNutritionCard">
+  <h3 data-ar="📷 كاميرا الطبق — المساعدة الذكية" data-en="📷 Plate camera — smart assistance">📷 كاميرا الطبق — المساعدة الذكية</h3>
+  <p data-ar="التقط صورة لوجبتك أو اختر صورة من جهازك. في هذه النسخة التجريبية تُستخدم الصورة للمعاينة فقط؛ اختر الطعام والكمية يدوياً للحصول على تقدير غذائي. لا يتم إرسال الصورة إلى أي خادم." data-en="Take a meal photo or choose one from your device. In this demo, the photo is for preview only; select the food and amount manually for a nutrition estimate. The image is not uploaded to any server.">التقط صورة لوجبتك أو اختر صورة من جهازك. في هذه النسخة التجريبية تُستخدم الصورة للمعاينة فقط؛ اختر الطعام والكمية يدوياً للحصول على تقدير غذائي. لا يتم إرسال الصورة إلى أي خادم.</p>
+  <div class="field">
+    <label for="platePhoto" data-ar="صورة الطبق" data-en="Plate photo">صورة الطبق</label>
+    <input id="platePhoto" type="file" accept="image/*" capture="environment">
+  </div>
+  <img id="platePreview" class="hidden" alt="Meal photo preview" style="width:100%;max-height:360px;object-fit:contain;border-radius:14px;border:1px solid var(--line);background:#f7faf9">
+  <div id="cameraPhotoStatus" class="muted" aria-live="polite" data-ar="لم يتم اختيار صورة بعد." data-en="No photo selected yet.">لم يتم اختيار صورة بعد.</div>
+  <div class="note" data-ar="الخطوة التالية: حدّد الطعام الذي يظهر في الصورة من قائمة فاحص الوجبات، ثم أدخل الكمية التقريبية بالجرام. الصورة وحدها لا تحدد المكونات أو الوزن بدقة." data-en="Next: choose the food shown in the photo from the meal checker list, then enter its approximate amount in grams. A photo alone cannot reliably identify ingredients or exact weight.">الخطوة التالية: حدّد الطعام الذي يظهر في الصورة من قائمة فاحص الوجبات، ثم أدخل الكمية التقريبية بالجرام. الصورة وحدها لا تحدد المكونات أو الوزن بدقة.</div>
+  <button class="btn" type="button" onclick="analyzePlateDemo()" data-ar="تقييم الطعام والكمية" data-en="Assess food and portion">تقييم الطعام والكمية</button>
+  <button class="btn secondary" type="button" onclick="clearPlatePhoto()" data-ar="حذف الصورة" data-en="Clear photo">حذف الصورة</button>
+  <div id="cameraAnalysisResult" class="result" aria-live="polite" data-ar="ستظهر هنا نتيجة التقدير بعد اختيار الطعام والكمية." data-en="The estimate will appear here after you select the food and amount.">ستظهر هنا نتيجة التقدير بعد اختيار الطعام والكمية.</div>
+  <div class="note" data-ar="حالة الذكاء الاصطناعي: غير مفعّل حالياً. يلزم إعداد خدمة رؤية وخادم آمن قبل التعرف التلقائي على الأطعمة وتقدير الحصص من الصورة." data-en="AI status: not connected yet. A vision service and secure backend must be configured before automatic food recognition and portion estimation can work.">حالة الذكاء الاصطناعي: غير مفعّل حالياً. يلزم إعداد خدمة رؤية وخادم آمن قبل التعرف التلقائي على الأطعمة وتقدير الحصص من الصورة.</div>
+</div>
+
 </section>
 
 <section id="assessment" class="panel"><div class="grid">
@@ -198,6 +215,78 @@ function assess(){
  assessmentResult.innerHTML=`<div class="stats"><div class="stat"><strong>${bmi.toFixed(1)}</strong><small>BMI — ${cat}</small></div><div class="stat"><strong>${ideal.toFixed(1)} kg</strong><small>${t('وزن مرجعي تقريبي','Reference weight')}</small></div><div class="stat"><strong>${Math.round(kcal)}</strong><small>kcal/day</small></div></div><h4>${t('توزيع المغذيات الكبرى اليومي','Daily macronutrient distribution')}</h4><table class="table"><tr><th>${t('المغذي','Macronutrient')}</th><th>%</th><th>g/day</th></tr><tr><td>${t('الكربوهيدرات','Carbohydrate')}</td><td>${cp}</td><td>${carbG.toFixed(1)}</td></tr><tr><td>${t('البروتين','Protein')}</td><td>${pp}</td><td>${proteinG.toFixed(1)}</td></tr><tr><td>${t('الدهون','Fat')}</td><td>${fp}</td><td>${fatG.toFixed(1)}</td></tr></table><h4>${t('B — النتائج المخبرية المدخلة','B — Entered biochemical results')}</h4><p>${labs.length?labs.map(x=>`${x[0]}: ${x[1]} ${x[2]}`).join(' | '):t('لم تُدخل نتائج مخبرية.','No lab values entered.')}</p><h4>${t('C — العلامات والأعراض المحددة','C — Selected clinical signs')}</h4><p>${symptoms.length?symptoms.join('، '):t('لم يتم تحديد أعراض.','No symptoms selected.')}</p>${weightLoss!==null?`<p>${t('تغير الوزن من المعتاد:','Weight change from usual:')} ${weightLoss.toFixed(1)}%</p>`:''}<p class="muted">${t('ملاحظة سريرية: لا تصدر الأداة تشخيصاً أو حكماً على السيطرة السكرية من المختبرات. راجع القيم مع المجال المرجعي وتاريخ الفحص والأهداف الفردية. معادلة الطاقة ووزن BMI المرجعي تقديرات تعليمية للبالغين وليست وصفة غذائية.','Clinical note: this tool does not diagnose or classify glycemic control from labs. Interpret values with reference ranges, test dates and individualized targets. Energy and BMI reference calculations are educational adult estimates, not a nutrition prescription.')}</p>`;
 }
 renderLog();
+</script>
+
+
+<script>
+/* Camera preview + transparent manual-assessment demo. No AI inference or upload occurs. */
+let platePhotoUrl = null;
+document.getElementById('platePhoto').addEventListener('change', function () {
+  const file = this.files && this.files[0];
+  const preview = document.getElementById('platePreview');
+  const status = document.getElementById('cameraPhotoStatus');
+  const result = document.getElementById('cameraAnalysisResult');
+  if (platePhotoUrl) URL.revokeObjectURL(platePhotoUrl);
+  platePhotoUrl = null;
+  if (!file) {
+    preview.src = '';
+    preview.classList.add('hidden');
+    status.textContent = t('لم يتم اختيار صورة.','No photo selected.');
+    return;
+  }
+  if (!file.type.startsWith('image/')) {
+    this.value = '';
+    preview.classList.add('hidden');
+    status.textContent = t('يرجى اختيار ملف صورة صالح.','Please choose a valid image file.');
+    return;
+  }
+  if (file.size > 12 * 1024 * 1024) {
+    this.value = '';
+    preview.classList.add('hidden');
+    status.textContent = t('حجم الصورة أكبر من 12 ميغابايت. اختر صورة أصغر.','Image is larger than 12 MB. Please choose a smaller photo.');
+    return;
+  }
+  platePhotoUrl = URL.createObjectURL(file);
+  preview.src = platePhotoUrl;
+  preview.classList.remove('hidden');
+  status.textContent = t('تم تحميل الصورة للمعاينة على هذا الجهاز فقط.','Photo loaded for preview on this device only.');
+  result.textContent = t('الصورة جاهزة للمعاينة. اختر الطعام والكمية يدوياً ثم اضغط تقييم الطعام والكمية.','Photo is ready for preview. Manually select the food and amount, then tap Assess food and portion.');
+});
+function analyzePlateDemo() {
+  const file = document.getElementById('platePhoto').files[0];
+  const result = document.getElementById('cameraAnalysisResult');
+  if (!file) {
+    result.className = 'result warn';
+    result.textContent = t('التقط صورة للطبق أو اختر صورة أولاً.','Take or choose a plate photo first.');
+    return;
+  }
+  const foodSelect = document.getElementById('food');
+  const selectedFood = foodSelect.options[foodSelect.selectedIndex].text;
+  const amount = Number(document.getElementById('grams').value);
+  if (!amount || amount <= 0) {
+    result.className = 'result warn';
+    result.textContent = t('أدخل كمية تقريبية صحيحة بالجرام في فاحص الوجبات.','Enter a valid approximate amount in grams in the meal checker.');
+    return;
+  }
+  if (typeof checkMeal === 'function') checkMeal();
+  const sourceResult = document.getElementById('mealResult');
+  result.className = sourceResult.className || 'result';
+  result.innerHTML = `<strong>${t('تقييم تجريبي بمراجعة المستخدم — وليس تحليلاً آلياً للصورة','User-assisted demo assessment — not automated image analysis')}</strong>
+    <p>${t('الصنف المحدد:','Selected food:')} ${selectedFood} | ${t('الكمية المدخلة:','Entered amount:')} ${amount} g</p>
+    <p>${sourceResult.innerHTML}</p>
+    <p class="muted">${t('لم يتعرف الذكاء الاصطناعي على الصورة؛ التقدير مبني على الطعام والكمية اللذين أدخلتهما.','The AI did not recognize the image; this estimate is based on the food and amount you entered.')}</p>`;
+}
+function clearPlatePhoto() {
+  const input = document.getElementById('platePhoto');
+  const preview = document.getElementById('platePreview');
+  if (platePhotoUrl) URL.revokeObjectURL(platePhotoUrl);
+  platePhotoUrl = null;
+  input.value = '';
+  preview.removeAttribute('src');
+  preview.classList.add('hidden');
+  document.getElementById('cameraPhotoStatus').textContent = t('تم حذف الصورة من المعاينة.','Photo removed from preview.');
+  document.getElementById('cameraAnalysisResult').textContent = t('ستظهر هنا نتيجة التقدير بعد اختيار الطعام والكمية.','The estimate will appear here after you select the food and amount.');
+}
 </script>
 
 </body></html>
